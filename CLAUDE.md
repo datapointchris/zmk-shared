@@ -81,9 +81,7 @@ Local edits take effect immediately — `zmk` bind-mounts this directory into th
 
 ## Build Pitfalls
 
-**`ZEPHYR_EXTRA_MODULES` vs `ZMK_EXTRA_MODULES`** (⚠️ CRITICAL): Never pass `-DZEPHYR_EXTRA_MODULES` from the command line — ZMK uses this variable internally to register its own modules (board definitions like `nice_nano`). A CLI `-D` flag overrides `set()` in CMakeLists, clobbering ZMK's module list and causing "Invalid BOARD" / "No board named 'nice_nano' found" errors. Always use `-DZMK_EXTRA_MODULES` instead — ZMK prepends this to its own list.
-
-**CMake cache poisoning**: A bad `-D` flag persists in `CMakeCache.txt` even after fixing the script. After changing any CMake flags, the next build MUST be `zmk build --pristine` to clear the cache. `--pristine` only wipes the build directory — it does NOT re-download the west workspace, so it's fast. `zmk clean` destroys the board's entire west workspace (~5-10 min re-download) and is almost never the right fix for board errors.
+The CMake flag traps belong to the `zmk` repo. Its CLAUDE.md § "Two flag traps, both learned the hard way" says which extra-modules variable to pass. It also says why a changed `-D` needs `zmk build --pristine`. Its README § "`build` — ZMK's CI build, run where the config is" says what `--pristine` clears and what `zmk clean` costs.
 
 ## Guardrails
 
