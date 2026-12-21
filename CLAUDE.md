@@ -9,10 +9,9 @@ This module is consumed by the board repos cloned beside it: `../corne42`, `../g
 ### Layer Defines
 
 Per-board, at the top of each keyboard's `.keymap`. A layer's index is its
-block's position in `keymap`, so one shared list forced every board into the
-same order — a seven-layer Glove80 could not have `WM` at index eight, and
-adding a layer to one keyboard meant editing all three. The names are identical
-everywhere; only the numbering is local.
+block's position in `keymap`, so one shared list would force every board into
+one order. The boards do not all carry the same layers. Where two boards carry
+the same layer, its name is the same on both, and only its number is local.
 
 ### Home Row Mod Order (GASC)
 
@@ -40,7 +39,7 @@ Runtime OS switching via conditional layers (no separate macOS/Linux firmware bu
 The `_LAYER` suffix is not decoration — `WM` is already a layer define, so the macOS layers cannot
 take the bare names. Writing `&tog OS_MAC` does not compile.
 
-Legacy compile-time switching (`-DDTS_EXTRA_CPPFLAGS=-DOS_MACOS`) is still supported via the `#ifdef` macros for keyboards that haven't migrated (e.g., Glove80).
+The Glove80 switches at compile time instead. Its macOS targets pass `-DDTS_EXTRA_CPPFLAGS=-DOS_MACOS`, which selects the macOS chords in the `#ifdef OS_MACOS` block of `dts/shared_behaviors.dtsi`.
 
 ### tmux Macros
 
