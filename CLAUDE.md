@@ -77,7 +77,7 @@ When changing shared behaviors:
 
 Local edits take effect immediately — `zmk` bind-mounts this directory into the Docker container via `ZMK_EXTRA_MODULES`. No push/pull cycle needed locally.
 
-**Push this repo before the board repo.** CI has no bind-mount and resolves the module through each board's `config/west.yml`, which declares it from GitHub at `main`. Pushing the board first makes its run compile against a `main` that lacks the change. This repo's own workflow runs the lint hooks and compiles nothing, so no build checks a behavior change until a board builds it.
+**Push this repo first, then bump `revision` in the board repo.** CI has no bind-mount. It fetches the module from GitHub at the `revision` that the board's `config/west.yml` names. Pin that to a full commit, never to `main`, so a push here reaches a board's firmware only through a commit in the board's repo. A board that needs the change bumps the pin in the commit that uses it. This repo's own workflow runs the lint hooks and compiles nothing, so no build checks a behavior change until a board builds it.
 
 ## Build Pitfalls
 

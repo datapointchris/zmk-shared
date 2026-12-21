@@ -33,7 +33,15 @@ manifest:
   projects:
     - name: zmk-shared
       remote: datapointchris
-      revision: main
+      revision: <full commit>   # the 40-character hash of a commit on this repo's main
+```
+
+Pin `revision` to a commit rather than to `main`. The firmware handles every keystroke, and a branch
+name compiles whatever the branch holds that day. A pin moves only when the config repo bumps it.
+This repo cuts no release tags. This prints the newest commit on `main`:
+
+```bash
+git ls-remote https://github.com/datapointchris/zmk-shared refs/heads/main
 ```
 
 `zephyr/module.yml` declares the checkout a devicetree root. Zephyr puts its `dts/` directory on the
@@ -206,8 +214,9 @@ zmk mounts `../shared` read-only into the build container and passes it to ZMK a
 `ZMK_EXTRA_MODULES`. A local build compiles the working tree, so a change reaches it with no commit.
 Every other config repo that binds what changed takes the same `zmk sync` and `zmk check`.
 
-CI has no mount. It fetches the module through `config/west.yml` at `main`. Push this repo before a
-config repo that depends on the change, or that repo's CI run compiles against a `main` without it.
+CI has no mount. It fetches the module at the `revision` that the config repo's `config/west.yml`
+names. A push here changes no pinned firmware until that pin moves. When a config repo needs the
+change, push this repo first. Then bump `revision` to the new commit in the config repo's own commit.
 
 This repo's own CI runs lint hooks and compiles nothing. A behavior change is first compiled by a
 board's build, local or CI.
