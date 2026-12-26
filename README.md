@@ -221,9 +221,11 @@ change, push this repo first. Then bump `revision` to the new commit in the conf
 This repo's own CI runs lint hooks and compiles nothing. A behavior change is first compiled by a
 board's build, local or CI.
 
-`zmk check` knows this module's layer-taps by name. It reads `ltl`, `ltr`, `ltlt`, `ltrt`, `ltltb`
-and `ltrtb` as keys holding a layer open, and checks each one's drawn hold legend against the layer
-it opens. A layer-tap added here under another name escapes that check until zmk learns the name.
+`zmk check` finds this module's layer-taps in its `.dtsi` files. When a `zmk,behavior-hold-tap`
+has `&mo` as its hold binding, zmk check treats it as a key that holds a layer open. It then checks
+that key's drawn hold legend against the layer it opens. So zmk check finds a new layer-tap under
+any name. When a layer-tap holds with anything but `&mo`, the check skips it. The check also skips
+a layer-tap that puts its `bindings` line before its `compatible` line.
 
 `zmk draw` reads `keymap_drawer.config.yaml` from the config repo it runs in. This module carries
 no drawer config, so each config repo keeps its own.
